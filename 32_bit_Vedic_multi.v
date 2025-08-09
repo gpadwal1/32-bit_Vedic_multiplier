@@ -1,0 +1,36 @@
+module vedicmult32bit(product,a,b);
+input [31:0]a,b;
+output [63:0]product;
+wire [31:0]p0,p1,p2,p3;
+vm16bit  u1(p0,a[15:0],b[15:0]);
+vm16bit  u2(p1,a[31:16],b[15:0]);
+vm16bit  u3(p2,a[15:0],b[31:16]);
+vm16bit  u4(p3,a[31:16],b[31:16]);
+/////////
+wire [32:0]sum1,sum2;
+wire c1,c2;
+csa32bit csa32bit1(sum1,c1,p1,p2,32'd0,1'b0);
+csa32bit csa32bit2(sum2,c2,sum1[31:0],{16'b0,p0[31:16]},{p3[15:0],16'b0},1'b0);
+wire orresult;
+assign orresult=sum1[32]|sum2[32];
+/////declaring product terms;
+assign product[15:0]=p0[15:0];
+assign product[47:16]=sum2[31:0];
+wire c3,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19;
+ha add1(product[48],c3,p3[16],orresult);
+ha add2(product[49],c5,p3[17],c3);
+ha add3(product[50],c6,p3[18],c5);
+ha add4(product[51],c7,p3[19],c6);
+ha add5(product[52],c8,p3[20],c7);
+ha add6(product[53],c9,p3[21],c8);
+ha add7(product[54],c10,p3[22],c9);
+ha add8(product[55],c11,p3[23],c10);
+ha add9(product[56],c12,p3[24],c11);
+ha add10(product[57],c13,p3[25],c12);
+ha add11(product[58],c14,p3[26],c13);
+ha add12(product[59],c15,p3[27],c14);
+ha add13(product[60],c16,p3[28],c15);
+ha add14(product[61],c17,p3[29],c16);
+ha add15(product[62],c18,p3[30],c17);
+ha add16(product[63],c19,p3[31],c18);
+endmodule
